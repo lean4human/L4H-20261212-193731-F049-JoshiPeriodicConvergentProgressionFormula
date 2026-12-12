@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-193731-F049-JoshiPeriodicConvergentProgressionFormula",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $\\alpha=[0;a_1,a_2,\\ldots]$ be irrational with $0<\\alpha<\\tfrac12$ and an eventually periodic simple continued fraction. Write $q_n$ for the denominator of the $n$th convergent, with $q_{-1}=0$, $q_0=1$, and $q_{n+1}=a_{n+1}q_n+q_{n-1}$ for $n\\ge0$. Write $\\{x\\}=x-\\lfloor x\\rfloor$ for the fractional part.\n\nDefine the one-sided Sturmian word by $s_i=b$ if $\\{(i+1)\\alpha\\}\\in[1-\\alpha,1)$ and $s_i=a$ otherwise, for $i\\ge0$. For an integer $d\\ge1$, let $A_\\alpha(d)$ be the greatest length $\\ell$ such that $s_i=s_{i+d}=\\cdots=s_{i+(\\ell-1)d}$ for some $i\\ge0$. Set $g_\\alpha(d)=\\min\\{\\{d\\alpha\\},1-\\{d\\alpha\\}\\}$.\n\nFor each integer $y\\ge1$, let $N$ be the least positive index with $g_\\alpha(q_N)\\le\\alpha/y$. Is it true that $N=1$ when $y=1$, and that $N=k+1$ whenever $q_k<y\\le q_{k+1}$ for an integer $k\\ge0$, with the following equality for every integer $n\\ge N$?\n\n$$\nA_\\alpha(yq_n)=\\left\\lceil\\frac{1-\\alpha}{y\\alpha^{n+1}}\\right\\rceil .\n$$",
+          "title": "Joshi’s Conjecture 6.1.2 on monochromatic progressions at multiples of convergent denominators",
+          "value": "This formalizes the proposed threshold rule and the exact progression length for multiples of convergent denominators."
+        },
+        "zh": {
+          "statement": "设 $\\alpha=[0;a_1,a_2,\\ldots]$ 为无理数，满足 $0<\\alpha<\\tfrac12$，且其简单连分数展开最终周期。记 $q_n$ 为第 $n$ 个收敛分数的分母。其中 $q_{-1}=0$，$q_0=1$，且当 $n\\ge0$ 时，$q_{n+1}=a_{n+1}q_n+q_{n-1}$。记 $\\{x\\}=x-\\lfloor x\\rfloor$ 为小数部分。\n\n对 $i\\ge0$，当 $\\{(i+1)\\alpha\\}\\in[1-\\alpha,1)$ 时取 $s_i=b$，否则取 $s_i=a$，由此定义单侧 Sturmian 词。对整数 $d\\ge1$，记 $A_\\alpha(d)$ 为满足下列条件的最大长度 $\\ell$：存在 $i\\ge0$ 使得 $s_i=s_{i+d}=\\cdots=s_{i+(\\ell-1)d}$。记 $g_\\alpha(d)=\\min\\{\\{d\\alpha\\},1-\\{d\\alpha\\}\\}$。\n\n对每个整数 $y\\ge1$，令 $N$ 为使 $g_\\alpha(q_N)\\le\\alpha/y$ 成立的最小正下标。是否总有 $y=1$ 时 $N=1$，且对任意整数 $k\\ge0$，当 $q_k<y\\le q_{k+1}$ 时 $N=k+1$，并且对每个整数 $n\\ge N$ 都有下式？\n\n$$\nA_\\alpha(yq_n)=\\left\\lceil\\frac{1-\\alpha}{y\\alpha^{n+1}}\\right\\rceil .\n$$",
+          "title": "关于连分数收敛分母倍数处单色等差数列的 Joshi 猜想 6.1.2",
+          "value": "形式化以连分数收敛分母的倍数为公差时，猜想给出的下标分段规则和最长单色等差数列长度公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gandhar Joshi"
+        ],
+        "locator": "Section 6.1, Conjecture 6.1.2, printed page 118. Read with the threshold and example in Section 4.4.2.",
+        "path": "README.md",
+        "prior_credit": "Gandhar Joshi posed Conjecture 6.1.2. His Proposition 4.4.8 and the example on printed page 81 give an admissible index of three for multiplier seventy-three at the copper-mean slope. This rules out four as the first admissible index, as proposed by the conjecture. Joshi’s Theorem 4.3.4 gives the exact length when the step distance is at most the slope and also yields a counterexample to the displayed equality at a slope of period two.",
+        "revision": "93197c5f455ee61c8c259512415f8f08ecdd8c79",
+        "sha256": "5c12efa3dc7d437a16612ee7c901658b852cdce353e0ae892bdbdcad17212a66"
+      },
+      "state": "preparing",
+      "target_digest": "6e4350a530de1ffb860d2860d1499364f3e3de97e1a07c2a32a163b615a47be9"
+    }
+  }
 }
