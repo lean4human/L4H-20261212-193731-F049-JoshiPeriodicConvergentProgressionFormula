@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both rational endpoints are outside the domain. A zero tail start permits pure periodicity and a positive start permits a finite prefix.",
+      "clause": "slope-and-periodicity",
+      "conclusion": "Every slope satisfying the domain conditions must meet the ensuing claims for positive multipliers.",
+      "definitions": "The periodicity predicate requires a natural tail start and a positive period repeating in every digit from that start onward.",
+      "dependencies": "Theorem Two point Three point Seven explains eventual periodicity. Section Six point One discusses periodic expansions with and without a finite prefix.",
+      "hypotheses": "The irrational slope is strictly between zero and one half, following the normalization in Chapter Four.",
+      "nonvacuity": "The copper-mean slope used by Joshi is irrational, lies in the required interval and has period one.",
+      "quantifiers": "The conjecture ranges over all real slopes meeting the stated conditions. The tail and period may depend on the slope.",
+      "scope_and_credit": "Gandhar Joshi states the conjecture. The surrounding thesis supplies the normalization and the continued fraction convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator at minus one is stored as the first coordinate of the initial pair. The second coordinate initially equals one.",
+      "clause": "convergent-denominators",
+      "conclusion": "Updating the pair by the indicated recurrence and taking its second coordinate yields the denominator at the corresponding source index.",
+      "definitions": "Digit at index zero represents the first partial quotient. At each stage the pair stores the previous denominator and the current denominator.",
+      "dependencies": "The floor of the reciprocal selects the next partial quotient. Theorem Two point Three point Five gives the denominator recurrence and both starting values.",
+      "hypotheses": "The slope has zero integer part, and irrationality keeps the reciprocal-and-remainder algorithm from terminating at zero.",
+      "nonvacuity": "Every stage exists for an irrational slope. The initial value and positive digits ensure positive denominators from index zero onward.",
+      "quantifiers": "The denominator recurrence applies at every natural step starting at the zeroth convergent.",
+      "scope_and_credit": "The formalization uses Joshi’s denominator recurrence specialized to integer part zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes the lower endpoint of the right interval. Fractional part is strictly below one, giving the open upper endpoint.",
+      "clause": "fractional-part-and-sturmian-word",
+      "conclusion": "The Boolean comparison implements the thesis coding of the rotation coordinate taken at the position plus one.",
+      "definitions": "Fractional part is the real coordinate minus its floor. True represents the letter of the right interval and false the other letter.",
+      "dependencies": "Definition Two point Two point Three specifies both intervals and the offset by one in the formula for each letter.",
+      "hypotheses": "The normalized slope makes both intervals nonempty and their half-open versions partition the unit interval.",
+      "nonvacuity": "Position zero is included, and every position is assigned a letter by the comparison.",
+      "quantifiers": "The rotation assigns a letter at every natural position, starting from position zero.",
+      "scope_and_credit": "The one-sided rotation convention and the choice of interval endpoints come from Joshi’s thesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one uses a single position. An unbounded set of finite lengths yields infinity, as prescribed by the source definition.",
+      "clause": "monochromatic-progression-length",
+      "conclusion": "The quantity compared to the ceiling is the maximal length across the entire word at the given difference.",
+      "definitions": "The position at an offset is the start plus the offset times the difference. The extended-natural length represents the thesis maximum with its infinity convention.",
+      "dependencies": "Definitions Two point Six point One and Two point Six point Two specify the progression and the global maximum.",
+      "hypotheses": "Each difference used in the claim is positive, since it is the product of a positive multiplier and a positive convergent denominator.",
+      "nonvacuity": "Any starting letter supplies a progression of length one, so the supremum includes an admissible length.",
+      "quantifiers": "The supremum considers all natural starts, both letters and all positive natural lengths. Every offset below the length is tested.",
+      "scope_and_credit": "Joshi’s definitions range over all starting positions, and the formalization uses the same domain and both letters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smaller of the two arguments selects the shorter distance and treats both orientations of the circle symmetrically.",
+      "clause": "step-distance",
+      "conclusion": "The Lean minimum is exactly the circular step distance that occurs in the source threshold.",
+      "definitions": "The two arguments of the minimum are the fractional part of the difference times the slope and its complement in the unit interval.",
+      "dependencies": "Definition Four point Three point Two specifies this minimum. The fractional part is implemented by subtracting the floor.",
+      "hypotheses": "A positive integral difference times an irrational slope is nonintegral, so its fractional part lies strictly between zero and one.",
+      "nonvacuity": "Positive convergent denominators supply admissible differences throughout the index range.",
+      "quantifiers": "The definition is evaluated for each increment at the given real slope and at each convergent denominator used by the threshold.",
+      "scope_and_credit": "The double fractional-part use in the displayed minimum follows Joshi’s step-distance definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the bound is admissible at the threshold. Index zero is outside the positive search range.",
+      "clause": "least-positive-threshold",
+      "conclusion": "One index is fixed by the admissibility and minimality conjuncts and used in both the band rule and the formula.",
+      "definitions": "Least positive means the index is positive and satisfies the weak distance inequality, while every earlier positive index has strictly greater distance.",
+      "dependencies": "Proposition Four point Four point Eight supplies the step-distance criterion, and Lemma Four point Four point Three supplies convergence.",
+      "hypotheses": "Both the slope and multiplier are positive, so their quotient gives a positive threshold bound.",
+      "nonvacuity": "Convergent step distances tend to zero, so there is an admissible positive index for each fixed positive bound.",
+      "quantifiers": "For every positive multiplier there must be a positive index meeting the bound. All smaller positive indices must fail the same bound.",
+      "scope_and_credit": "The least-positive reading follows Joshi’s question about when the index changes and his examples starting the thresholds at positive indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One is the first positive index. The denominator at zero equals one and is excluded by the strict lower edge of the first band.",
+      "clause": "multiplier-one",
+      "conclusion": "Under the multiplier-one premise, the source claims that the threshold index equals one.",
+      "definitions": "The threshold in the equality is the least positive convergent index fixed by the previous conjuncts.",
+      "dependencies": "The least-positive threshold and the first denominator govern the boundary between this clause and the band rule.",
+      "hypotheses": "The multiplier equals one and the standing slope and positivity assumptions continue to apply.",
+      "nonvacuity": "The multiplier one is permitted, and the source evaluates this case at the copper-mean slope.",
+      "quantifiers": "The implication applies at each admissible slope whenever the quantified multiplier equals one.",
+      "scope_and_credit": "Joshi explicitly includes this special case in Conjecture Six point One point Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint is open and the upper endpoint is closed, just as in the integer range displayed by Joshi.",
+      "clause": "denominator-bands",
+      "conclusion": "The natural index of the upper denominator is the threshold prescribed by the conjecture.",
+      "definitions": "Successive convergent denominators bound the multiplier interval. The formalization names the band index k to distinguish it from the length-formula index.",
+      "dependencies": "The denominator recurrence fixes the endpoints, and the threshold conjuncts fix the meaning of the index on the left.",
+      "hypotheses": "The lower denominator is strictly less than the multiplier, and the multiplier is at most the upper denominator.",
+      "nonvacuity": "The copper-mean denominators seventy-two and three hundred five form a band containing seventy-three.",
+      "quantifiers": "Every natural band index and every multiplier in the band must obey the rule for the shared threshold.",
+      "scope_and_credit": "Joshi proposes the band rule on printed page one hundred eighteen. His example on page eighty-one makes index three admissible where the rule prescribes four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula includes the threshold index itself. The exponent is the index plus one and applies only to the slope.",
+      "clause": "length-formula",
+      "conclusion": "The claim requires equality with a finite extended-natural value. The integer ceiling is positive, so conversion to a natural preserves it.",
+      "definitions": "The difference is the multiplier times the convergent denominator. The ceiling encloses one minus the slope divided by the product of the multiplier and the indicated slope power.",
+      "dependencies": "Conjecture Six point One point Two supplies the displayed quotient and Proposition Four point Four point Eight supplies the index range.",
+      "hypotheses": "The slope and multiplier are positive, so the real denominator is positive. The slope below one half makes the numerator positive.",
+      "nonvacuity": "The first admissible positive index exists and belongs to the range of the formula.",
+      "quantifiers": "For each slope and multiplier under review the equality applies to every natural convergent index at or above the same threshold.",
+      "scope_and_credit": "The earlier result is derived in the period-one setting. Joshi asks whether the same expression holds for the periodic setting discussed in the prospects section.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "068003c07d7daa1543be32a987d74055ac4d0ec6b47250b1120dc5bde9e064ec",
+  "repository": "lean4human/L4H-20261212-193731-F049-JoshiPeriodicConvergentProgressionFormula",
+  "reviewer_operation": "site-review-BeslUIm1X2LrguLqlQYvmUAyro3JT-K-8PqBOn-Sm-8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine clauses cover the slope and periodicity, convergent recurrence, rotation word, maximal length, step distance, least positive threshold, multiplier-one case, denominator bands and exact length formula. The preceding threshold question and Proposition Four point Four point Eight fix the interpretation of the index. The proposition preserves the affirmative conjecture, whose band rule is refuted by Joshi’s earlier example.",
+  "source_digest": "5c12efa3dc7d437a16612ee7c901658b852cdce353e0ae892bdbdcad17212a66",
+  "target_id": "proposition"
+}

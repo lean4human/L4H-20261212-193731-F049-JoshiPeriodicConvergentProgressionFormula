@@ -24,6 +24,30 @@
           "value": "形式化以连分数收敛分母的倍数为公差时，猜想给出的下标分段规则和最长单色等差数列长度公式。"
         }
       },
+      "review": {
+        "boundary_cases": "The zeroth denominator is one and the threshold starts at one. Denominator bands have an open lower and a closed upper endpoint. The length equality includes the first admissible index.",
+        "correspondence": {
+          "conclusion": "The combined claim prescribes the threshold for multiplier one and for bands of consecutive denominators. It requires the displayed length equality at every index from that threshold onward.",
+          "correspondence": "The frozen proposition preserves the affirmative direction of the conjecture, its single shared threshold and the nesting of the slope, multiplier and index quantifiers.",
+          "definitions": "The target uses the continued fraction convergent denominators, one-sided Sturmian coding, supremum of monochromatic progression lengths and circular step distance from the thesis.",
+          "hypotheses": "The slope is irrational, positive, below one half and has an eventually periodic simple continued fraction. The multiplier is a positive integer and the threshold is the least positive admissible index.",
+          "reviewer": "site-review-BeslUIm1X2LrguLqlQYvmUAyro3JT-K-8PqBOn-Sm-8",
+          "scope": "The source review covers the numbered conjecture and its threshold context. The independent cumulative comparison over differences on the same page has its own problem identifier.",
+          "source_statement": "The source is Gandhar Joshi’s 2025 Open University thesis, Section Six point One, Conjecture Six point One point Two, printed page one hundred eighteen."
+        },
+        "dependencies": "The definitions and continued fraction recurrence fix the objects. The chapter normalization, convergence lemma and period-one proposition fix the context. Lean uses Mathlib for floor, ceiling and extended naturals.",
+        "domains": "The slope and distance inequalities use real numbers. Natural numbers index positions and convergents and represent positive integer multipliers and differences. Lengths are compared in the extended naturals.",
+        "evidence": {
+          "audit_sha256": "63b86c2d5628a4d0d1c8e45d434d09c9af1d8451db2b5e2f6d93ce568a2c999c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "068003c07d7daa1543be32a987d74055ac4d0ec6b47250b1120dc5bde9e064ec"
+        },
+        "nonvacuity": "The copper-mean and the thesis examples exhibit qualifying inputs. Convergence of the denominator distances gives a positive admissible index for each positive multiplier.",
+        "preparer": "site-publication-93197c5f455ee61c8c259512415f8f08ecdd8c79",
+        "reviewer": "site-review-BeslUIm1X2LrguLqlQYvmUAyro3JT-K-8PqBOn-Sm-8",
+        "source_sha256": "5c12efa3dc7d437a16612ee7c901658b852cdce353e0ae892bdbdcad17212a66",
+        "target_digest": "6e4350a530de1ffb860d2860d1499364f3e3de97e1a07c2a32a163b615a47be9"
+      },
       "source": {
         "authors": [
           "Gandhar Joshi"
@@ -34,7 +58,7 @@
         "revision": "93197c5f455ee61c8c259512415f8f08ecdd8c79",
         "sha256": "5c12efa3dc7d437a16612ee7c901658b852cdce353e0ae892bdbdcad17212a66"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6e4350a530de1ffb860d2860d1499364f3e3de97e1a07c2a32a163b615a47be9"
     }
   }
