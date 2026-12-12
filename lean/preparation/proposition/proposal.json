@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\alpha=[0;a_1,a_2,\\ldots]$ be irrational with $0<\\alpha<\\tfrac12$ and an eventually periodic simple continued fraction.",
+      "id": "slope-and-periodicity",
+      "lean_fragment": "∀ α : ℝ, Irrational α → 0 < α → α < 1 / 2 →\n    (∃ r p : ℕ, 0 < p ∧ ∀ k : ℕ, r ≤ k → digit α (k + p) = digit α k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $q_n$ for the denominator of the $n$th convergent, with $q_{-1}=0$, $q_0=1$, and $q_{n+1}=a_{n+1}q_n+q_{n-1}$ for $n\\ge0$.",
+      "id": "convergent-denominators",
+      "lean_fragment": "  let remainder (α : ℝ) (n : ℕ) : ℝ :=\n    Nat.rec α (fun _ x => frac (1 / x)) n\n  let digit (α : ℝ) (n : ℕ) : ℕ :=\n    Int.toNat ⌊1 / remainder α n⌋\n  -- The pair at index n is (q_{n-1}, q_n), starting with (0, 1).\n  let denom (α : ℝ) (n : ℕ) : ℕ :=\n    (Nat.rec ((0, 1) : ℕ × ℕ)\n      (fun k (q : ℕ × ℕ) => (q.2, digit α k * q.2 + q.1)) n).2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the one-sided Sturmian word by $s_i=b$ if $\\{(i+1)\\alpha\\}\\in[1-\\alpha,1)$ and $s_i=a$ otherwise, for $i\\ge0$.",
+      "id": "fractional-part-and-sturmian-word",
+      "lean_fragment": "  let letter (α : ℝ) (i : ℕ) : Bool :=\n    decide (1 - α ≤ frac (((i + 1 : ℕ) : ℝ) * α))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $d\\ge1$, let $A_\\alpha(d)$ be the greatest length $\\ell$ such that $s_i=s_{i+d}=\\cdots=s_{i+(\\ell-1)d}$ for some $i\\ge0$.",
+      "id": "monochromatic-progression-length",
+      "lean_fragment": "  let mapLength (α : ℝ) (d : ℕ) : ℕ∞ :=\n    ⨆ (i : ℕ) (c : Bool) (ℓ : ℕ)\n      (_ : 0 < ℓ ∧ ∀ k < ℓ, letter α (i + k * d) = c), (ℓ : ℕ∞)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $g_\\alpha(d)=\\min\\{\\{d\\alpha\\},1-\\{d\\alpha\\}\\}$.",
+      "id": "step-distance",
+      "lean_fragment": "  let stepDistance (α : ℝ) (d : ℕ) : ℝ :=\n    let x := frac ((d : ℝ) * α)\n    min x (1 - x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $y\\ge1$, let $N$ be the least positive index with $g_\\alpha(q_N)\\le\\alpha/y$.",
+      "id": "least-positive-threshold",
+      "lean_fragment": "    ∀ y : ℕ, 0 < y →\n      ∃ N : ℕ,\n        0 < N ∧\n        stepDistance α (denom α N) ≤ α / (y : ℝ) ∧\n        (∀ m : ℕ, 0 < m → m < N → α / (y : ℝ) < stepDistance α (denom α m)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that $N=1$ when $y=1$,",
+      "id": "multiplier-one",
+      "lean_fragment": "        (∀ m : ℕ, 0 < m → m < N → α / (y : ℝ) < stepDistance α (denom α m)) ∧\n        (y = 1 → N = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that $N=k+1$ whenever $q_k<y\\le q_{k+1}$ for an integer $k\\ge0$,",
+      "id": "denominator-bands",
+      "lean_fragment": "        (∀ k : ℕ, denom α k < y → y ≤ denom α (k + 1) → N = k + 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with the following equality for every integer $n\\ge N$?\n\n$$\nA_\\alpha(yq_n)=\\left\\lceil\\frac{1-\\alpha}{y\\alpha^{n+1}}\\right\\rceil .\n$$",
+      "id": "length-formula",
+      "lean_fragment": "        (∀ n : ℕ, N ≤ n →\n          mapLength α (y * denom α n) =\n            ((Int.toNat ⌈(1 - α) / ((y : ℝ) * α ^ (n + 1))⌉ : ℕ) : ℕ∞))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-93197c5f455ee61c8c259512415f8f08ecdd8c79",
+  "reading": {
+    "en": {
+      "contribution": "The formalization specifies the one-sided rotation word and the convergent denominators. It records the conjectured first admissible index and the claimed exact maximum length from that index onward.",
+      "credit": "Gandhar Joshi posed the conjecture in his 2025 doctoral thesis. His copper-mean example on printed page eighty-one makes index three admissible for multiplier seventy-three. The conjectured denominator-band rule gives four, so the example refutes the conjunction.",
+      "motivation": "The thesis asks how the longest monochromatic progression in a Sturmian word depends on the slope and difference. At multiples of convergent denominators it asks when the step distance first satisfies the threshold.",
+      "statement": "Let $\\alpha=[0;a_1,a_2,\\ldots]$ be irrational with $0<\\alpha<\\tfrac12$ and an eventually periodic simple continued fraction. Write $q_n$ for the denominator of the $n$th convergent, with $q_{-1}=0$, $q_0=1$, and $q_{n+1}=a_{n+1}q_n+q_{n-1}$ for $n\\ge0$. Write $\\{x\\}=x-\\lfloor x\\rfloor$ for the fractional part.\n\nDefine the one-sided Sturmian word by $s_i=b$ if $\\{(i+1)\\alpha\\}\\in[1-\\alpha,1)$ and $s_i=a$ otherwise, for $i\\ge0$. For an integer $d\\ge1$, let $A_\\alpha(d)$ be the greatest length $\\ell$ such that $s_i=s_{i+d}=\\cdots=s_{i+(\\ell-1)d}$ for some $i\\ge0$. Set $g_\\alpha(d)=\\min\\{\\{d\\alpha\\},1-\\{d\\alpha\\}\\}$.\n\nFor each integer $y\\ge1$, let $N$ be the least positive index with $g_\\alpha(q_N)\\le\\alpha/y$. Is it true that $N=1$ when $y=1$, and that $N=k+1$ whenever $q_k<y\\le q_{k+1}$ for an integer $k\\ge0$, with the following equality for every integer $n\\ge N$?\n\n$$\nA_\\alpha(yq_n)=\\left\\lceil\\frac{1-\\alpha}{y\\alpha^{n+1}}\\right\\rceil .\n$$",
+      "title": "Joshi’s Conjecture 6.1.2 on monochromatic progressions at multiples of convergent denominators"
+    },
+    "zh": {
+      "contribution": "形式化写明单侧旋转词、收敛分母和步距的定义，保留猜想给出的最小正下标分段规则，以及从该下标起应成立的最长长度公式。",
+      "credit": "甘达尔·乔希在二〇二五年博士论文中提出这项猜想。印刷第八十一页的铜比例斜率例子表明，乘数为七十三时，下标三已满足步距条件。猜想的分段规则给出下标四，因此该例否证了整个猜想。",
+      "motivation": "论文研究 Sturmian 词的最长单色等差数列长度如何随斜率和公差变化。当公差取连分数收敛分母的倍数时，论文追问步距何时首次达到阈值。",
+      "statement": "设 $\\alpha=[0;a_1,a_2,\\ldots]$ 为无理数，满足 $0<\\alpha<\\tfrac12$，且其简单连分数展开最终周期。记 $q_n$ 为第 $n$ 个收敛分数的分母。其中 $q_{-1}=0$，$q_0=1$，且当 $n\\ge0$ 时，$q_{n+1}=a_{n+1}q_n+q_{n-1}$。记 $\\{x\\}=x-\\lfloor x\\rfloor$ 为小数部分。\n\n对 $i\\ge0$，当 $\\{(i+1)\\alpha\\}\\in[1-\\alpha,1)$ 时取 $s_i=b$，否则取 $s_i=a$，由此定义单侧 Sturmian 词。对整数 $d\\ge1$，记 $A_\\alpha(d)$ 为满足下列条件的最大长度 $\\ell$：存在 $i\\ge0$ 使得 $s_i=s_{i+d}=\\cdots=s_{i+(\\ell-1)d}$。记 $g_\\alpha(d)=\\min\\{\\{d\\alpha\\},1-\\{d\\alpha\\}\\}$。\n\n对每个整数 $y\\ge1$，令 $N$ 为使 $g_\\alpha(q_N)\\le\\alpha/y$ 成立的最小正下标。是否总有 $y=1$ 时 $N=1$，且对任意整数 $k\\ge0$，当 $q_k<y\\le q_{k+1}$ 时 $N=k+1$，并且对每个整数 $n\\ge N$ 都有下式？\n\n$$\nA_\\alpha(yq_n)=\\left\\lceil\\frac{1-\\alpha}{y\\alpha^{n+1}}\\right\\rceil .\n$$",
+      "title": "关于连分数收敛分母倍数处单色等差数列的 Joshi 猜想 6.1.2"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-193731-F049-JoshiPeriodicConvergentProgressionFormula",
+  "review_scope": {
+    "boundary_cases": "The zeroth denominator is one and the threshold starts at one. Denominator bands have an open lower and a closed upper endpoint. The length equality includes the first admissible index.",
+    "correspondence": {
+      "conclusion": "The combined claim prescribes the threshold for multiplier one and for bands of consecutive denominators. It requires the displayed length equality at every index from that threshold onward.",
+      "correspondence": "The frozen proposition preserves the affirmative direction of the conjecture, its single shared threshold and the nesting of the slope, multiplier and index quantifiers.",
+      "definitions": "The target uses the continued fraction convergent denominators, one-sided Sturmian coding, supremum of monochromatic progression lengths and circular step distance from the thesis.",
+      "hypotheses": "The slope is irrational, positive, below one half and has an eventually periodic simple continued fraction. The multiplier is a positive integer and the threshold is the least positive admissible index.",
+      "reviewer": "site-review-BeslUIm1X2LrguLqlQYvmUAyro3JT-K-8PqBOn-Sm-8",
+      "scope": "The source review covers the numbered conjecture and its threshold context. The independent cumulative comparison over differences on the same page has its own problem identifier.",
+      "source_statement": "The source is Gandhar Joshi’s 2025 Open University thesis, Section Six point One, Conjecture Six point One point Two, printed page one hundred eighteen."
+    },
+    "dependencies": "The definitions and continued fraction recurrence fix the objects. The chapter normalization, convergence lemma and period-one proposition fix the context. Lean uses Mathlib for floor, ceiling and extended naturals.",
+    "domains": "The slope and distance inequalities use real numbers. Natural numbers index positions and convergents and represent positive integer multipliers and differences. Lengths are compared in the extended naturals.",
+    "nonvacuity": "The copper-mean and the thesis examples exhibit qualifying inputs. Convergence of the denominator distances gives a positive admissible index for each positive multiplier.",
+    "preparer": "site-publication-93197c5f455ee61c8c259512415f8f08ecdd8c79",
+    "reviewer": "site-review-BeslUIm1X2LrguLqlQYvmUAyro3JT-K-8PqBOn-Sm-8",
+    "source_sha256": "5c12efa3dc7d437a16612ee7c901658b852cdce353e0ae892bdbdcad17212a66",
+    "target_digest": "6e4350a530de1ffb860d2860d1499364f3e3de97e1a07c2a32a163b615a47be9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gandhar Joshi"
+    ],
+    "locator": "Section 6.1, Conjecture 6.1.2, printed page 118. Read with the threshold and example in Section 4.4.2.",
+    "path": "README.md",
+    "prior_credit": "Gandhar Joshi posed Conjecture 6.1.2. His Proposition 4.4.8 and the example on printed page 81 give an admissible index of three for multiplier seventy-three at the copper-mean slope. This rules out four as the first admissible index, as proposed by the conjecture. Joshi’s Theorem 4.3.4 gives the exact length when the step distance is at most the slope and also yields a counterexample to the displayed equality at a slope of period two.",
+    "revision": "93197c5f455ee61c8c259512415f8f08ecdd8c79",
+    "sha256": "5c12efa3dc7d437a16612ee7c901658b852cdce353e0ae892bdbdcad17212a66"
+  },
+  "source_digest": "5c12efa3dc7d437a16612ee7c901658b852cdce353e0ae892bdbdcad17212a66",
+  "sources": {
+    "README.md": {
+      "sha256": "5c12efa3dc7d437a16612ee7c901658b852cdce353e0ae892bdbdcad17212a66"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let frac (x : ℝ) : ℝ := x - (⌊x⌋ : ℝ)\n  -- Entry zero indexes the fractional remainder before the first reciprocal.\n  let remainder (α : ℝ) (n : ℕ) : ℝ :=\n    Nat.rec α (fun _ x => frac (1 / x)) n\n  let digit (α : ℝ) (n : ℕ) : ℕ :=\n    Int.toNat ⌊1 / remainder α n⌋\n  -- The pair at index n is (q_{n-1}, q_n), starting with (0, 1).\n  let denom (α : ℝ) (n : ℕ) : ℕ :=\n    (Nat.rec ((0, 1) : ℕ × ℕ)\n      (fun k (q : ℕ × ℕ) => (q.2, digit α k * q.2 + q.1)) n).2\n  let letter (α : ℝ) (i : ℕ) : Bool :=\n    decide (1 - α ≤ frac (((i + 1 : ℕ) : ℝ) * α))\n  let mapLength (α : ℝ) (d : ℕ) : ℕ∞ :=\n    ⨆ (i : ℕ) (c : Bool) (ℓ : ℕ)\n      (_ : 0 < ℓ ∧ ∀ k < ℓ, letter α (i + k * d) = c), (ℓ : ℕ∞)\n  let stepDistance (α : ℝ) (d : ℕ) : ℝ :=\n    let x := frac ((d : ℝ) * α)\n    min x (1 - x)\n  ∀ α : ℝ, Irrational α → 0 < α → α < 1 / 2 →\n    (∃ r p : ℕ, 0 < p ∧ ∀ k : ℕ, r ≤ k → digit α (k + p) = digit α k) →\n    ∀ y : ℕ, 0 < y →\n      ∃ N : ℕ,\n        0 < N ∧\n        stepDistance α (denom α N) ≤ α / (y : ℝ) ∧\n        (∀ m : ℕ, 0 < m → m < N → α / (y : ℝ) < stepDistance α (denom α m)) ∧\n        (y = 1 → N = 1) ∧\n        (∀ k : ℕ, denom α k < y → y ≤ denom α (k + 1) → N = k + 1) ∧\n        (∀ n : ℕ, N ≤ n →\n          mapLength α (y * denom α n) =\n            ((Int.toNat ⌈(1 - α) / ((y : ℝ) * α ^ (n + 1))⌉ : ℕ) : ℕ∞))\n",
+    "state": "preparing",
+    "target_digest": "6e4350a530de1ffb860d2860d1499364f3e3de97e1a07c2a32a163b615a47be9"
+  },
+  "target_id": "proposition"
+}
